@@ -37,12 +37,49 @@ The platform has three roles, each with its own dashboard:
 - Landing page with features, learning flow, statistics and FAQ
 - Interactive API documentation with Swagger
 
-## ⚙️ How It Works
+## 🏗️ Architecture
 
-1. The **React frontend** (built with Vite and Tailwind CSS) handles the landing page, login and the three role-based dashboards.
-2. The frontend calls the **Flask REST API** for login, coursework, sessions, feedback and tasks.
-3. The backend uses **SQLAlchemy** to read and write data in a **SQLite** database.
-4. **Flasgger** generates live Swagger documentation directly from the API route definitions.
+```mermaid
+flowchart LR
+    subgraph Users["👥 Users"]
+        A1[Admin]
+        A2[Mentor]
+        A3[Mentee]
+    end
+
+    subgraph FE["💻 Frontend · React + Vite + Tailwind"]
+        F1[Landing Page]
+        F2[Login / Signup]
+        F3[Admin Dashboard]
+        F4[Mentor Dashboard]
+        F5[Mentee Dashboard]
+    end
+
+    subgraph BE["⚙️ Backend · Flask REST API"]
+        B1["/api/login"]
+        B2["/api/admin/stats<br/>/api/admin/courses"]
+        B3["/api/mentor/sessions<br/>/api/mentor/feedback"]
+        B4["/api/mentee/tasks"]
+        B5["Swagger Docs<br/>/apidocs"]
+    end
+
+    subgraph DB["🗄️ Database · SQLite via SQLAlchemy"]
+        D1[(Users &<br/>Mentor-Mentee)]
+        D2[(Coursework &<br/>Tasks)]
+        D3[(Sessions &<br/>Feedback)]
+    end
+
+    Users --> F1 --> F2
+    F2 -->|role-based redirect| F3 & F4 & F5
+    F2 --> B1
+    F3 --> B2
+    F4 --> B3
+    F5 --> B4
+    B1 --> D1
+    B2 --> D2
+    B3 --> D3
+    B4 --> D2
+```
 
 ## 🛠 Tech Stack
 
