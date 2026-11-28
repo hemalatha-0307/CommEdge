@@ -40,37 +40,47 @@ The platform has three roles, each with its own dashboard:
 ## 🏗️ Architecture
 
 ```mermaid
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Inter, Arial, sans-serif","fontSize":"18px","primaryTextColor":"#0f172a","lineColor":"#9ca3af","edgeLabelBackground":"#ffffff"},"flowchart":{"curve":"basis","nodeSpacing":18,"rankSpacing":38,"padding":10,"diagramPadding":4,"subGraphTitleMargin":{"top":6,"bottom":8}}}}%%
 flowchart LR
-    subgraph Users["👥 Users"]
-        A1[Admin]
-        A2[Mentor]
-        A3[Mentee]
+    subgraph USERS["👥 Users"]
+        direction TB
+        A1["👤 Admin"]:::user
+        A2["👤 Mentor"]:::user
+        A3["👤 Mentee"]:::user
     end
 
-    subgraph FE["💻 Frontend · React + Vite + Tailwind"]
-        F1[Landing Page]
-        F2[Login / Signup]
-        F3[Admin Dashboard]
-        F4[Mentor Dashboard]
-        F5[Mentee Dashboard]
+    subgraph FE["💻 Frontend"]
+        direction TB
+        F1["🌐 Landing<br/>Page"]:::fe
+        F2["🔐 Login /<br/>Signup"]:::fe
+        F3["📊 Admin<br/>Dashboard"]:::dash
+        F4["📊 Mentor<br/>Dashboard"]:::dash
+        F5["📊 Mentee<br/>Dashboard"]:::dash
     end
 
-    subgraph BE["⚙️ Backend · Flask REST API"]
-        B1["/api/login"]
-        B2["/api/admin/stats<br/>/api/admin/courses"]
-        B3["/api/mentor/sessions<br/>/api/mentor/feedback"]
-        B4["/api/mentee/tasks"]
-        B5["Swagger Docs<br/>/apidocs"]
+    subgraph BE["⚙️ Backend API"]
+        direction TB
+        B1["POST<br/>/api/login"]:::be
+        B2["/api/admin/*"]:::be
+        B3["/api/mentor/*"]:::be
+        B4["/api/mentee/tasks"]:::be
+        B5["📘 Swagger Docs<br/>/apidocs"]:::docs
     end
 
-    subgraph DB["🗄️ Database · SQLite via SQLAlchemy"]
-        D1[(Users &<br/>Mentor-Mentee)]
-        D2[(Coursework &<br/>Tasks)]
-        D3[(Sessions &<br/>Feedback)]
+    subgraph DB["🗄️ Database"]
+        direction TB
+        D1[("users")]:::db
+        D2[("coursework<br/>tasks")]:::db
+        D3[("sessions<br/>feedback")]:::db
     end
 
-    Users --> F1 --> F2
-    F2 -->|role-based redirect| F3 & F4 & F5
+    A1 --> F1
+    A2 --> F1
+    A3 --> F1
+    F1 --> F2
+    F2 -- admin role --> F3
+    F2 -- mentor role --> F4
+    F2 -- mentee role --> F5
     F2 --> B1
     F3 --> B2
     F4 --> B3
@@ -79,6 +89,21 @@ flowchart LR
     B2 --> D2
     B3 --> D3
     B4 --> D2
+
+    classDef user fill:#ffffff,stroke:#c084fc,stroke-width:2.2px,color:#581c87,rx:16,ry:16
+    classDef fe fill:#ffffff,stroke:#60a5fa,stroke-width:2.2px,color:#1e3a8a,rx:16,ry:16
+    classDef dash fill:#ffffff,stroke:#818cf8,stroke-width:2.2px,color:#312e81,rx:16,ry:16
+    classDef be fill:#ffffff,stroke:#34d399,stroke-width:2.2px,color:#064e3b,rx:16,ry:16
+    classDef docs fill:#ffffff,stroke:#34d399,stroke-width:2px,stroke-dasharray:6 4,color:#065f46,rx:16,ry:16
+    classDef db fill:#ffffff,stroke:#fbbf24,stroke-width:2.2px,color:#78350f
+    style USERS fill:#f3e8ff,stroke:#e9d5ff,stroke-width:1px,rx:20,ry:20
+    style FE fill:#dbeafe,stroke:#bfdbfe,stroke-width:1px,rx:20,ry:20
+    style BE fill:#d1fae5,stroke:#a7f3d0,stroke-width:1px,rx:20,ry:20
+    style DB fill:#fef3c7,stroke:#fde68a,stroke-width:1px,rx:20,ry:20
+    linkStyle 0,1,2 stroke:#c084fc,stroke-width:2.2px
+    linkStyle 3,4,5,6 stroke:#60a5fa,stroke-width:2.2px
+    linkStyle 7,8,9,10 stroke:#34d399,stroke-width:2.2px
+    linkStyle 11,12,13,14 stroke:#fbbf24,stroke-width:2.2px
 ```
 
 ## 🛠 Tech Stack
