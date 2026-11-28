@@ -42,14 +42,14 @@ The platform has three roles, each with its own dashboard:
 ```mermaid
 %%{init: {"theme":"base","themeVariables":{"fontFamily":"Inter, Arial, sans-serif","fontSize":"18px","primaryTextColor":"#0f172a","lineColor":"#9ca3af","edgeLabelBackground":"#ffffff"},"flowchart":{"curve":"basis","nodeSpacing":18,"rankSpacing":38,"padding":10,"diagramPadding":4,"subGraphTitleMargin":{"top":6,"bottom":8}}}}%%
 flowchart LR
-    subgraph USERS["👥 Users"]
+    subgraph USERS["#nbsp;#nbsp;#nbsp;👥 Users#nbsp;#nbsp;#nbsp;"]
         direction TB
         A1["👤 Admin"]:::user
         A2["👤 Mentor"]:::user
         A3["👤 Mentee"]:::user
     end
 
-    subgraph FE["💻 Frontend"]
+    subgraph FE["#nbsp;#nbsp;#nbsp;💻 Frontend#nbsp;#nbsp;#nbsp;"]
         direction TB
         F1["🌐 Landing<br/>Page"]:::fe
         F2["🔐 Login /<br/>Signup"]:::fe
@@ -58,7 +58,7 @@ flowchart LR
         F5["📊 Mentee<br/>Dashboard"]:::dash
     end
 
-    subgraph BE["⚙️ Backend"]
+    subgraph BE["#nbsp;#nbsp;#nbsp;⚙️ Backend#nbsp;#nbsp;#nbsp;"]
         direction TB
         B1["POST<br/>/api/login"]:::be
         B2["/api/admin/*"]:::be
@@ -67,7 +67,7 @@ flowchart LR
         B5["📘 Swagger Docs<br/>/apidocs"]:::docs
     end
 
-    subgraph DB["🗄️ Database"]
+    subgraph DB["#nbsp;#nbsp;#nbsp;🗄️ Database#nbsp;#nbsp;#nbsp;"]
         direction TB
         D1[("users")]:::db
         D2[("coursework<br/>tasks")]:::db
