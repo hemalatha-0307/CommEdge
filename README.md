@@ -58,7 +58,7 @@ flowchart LR
         F5["📊 Mentee<br/>Dashboard"]:::dash
     end
 
-    subgraph BE["⚙️ Backend API"]
+    subgraph BE["⚙️ Backend"]
         direction TB
         B1["POST<br/>/api/login"]:::be
         B2["/api/admin/*"]:::be
