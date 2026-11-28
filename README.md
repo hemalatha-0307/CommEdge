@@ -212,3 +212,11 @@ It also adds three courses: Foundations of English, Business Communication, and 
 - Mentor list and mentee assignment endpoints
 - Configurable API URL for deployment
 - Progress tracking across coursework
+
+---
+
+## 👩‍💻 Author
+**Hemalatha M**  
+*I build AI that people rely on, and the systems that keep it honest.*
+
+[GitHub](https://github.com/hemalatha-0307) · [LinkedIn](https://www.linkedin.com/in/hemalatha-m07)
