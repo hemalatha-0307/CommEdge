@@ -4,6 +4,14 @@
 
 ![React](https://img.shields.io/badge/React-20232A?logo=react&logoColor=61DAFB) ![Vite](https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=white) ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?logo=tailwindcss&logoColor=white) ![Flask](https://img.shields.io/badge/Flask-000000?logo=flask&logoColor=white) ![SQLite](https://img.shields.io/badge/SQLite-003B57?logo=sqlite&logoColor=white)
 
+## 📸 Screenshots
+
+| Landing page | Admin dashboard |
+|---|---|
+| ![Landing page](docs/screenshots/1_landing_top.png) | ![Admin dashboard](docs/screenshots/4_admin_dashboard.png) |
+| **Mentor dashboard** | **Mentee dashboard** |
+| ![Mentor dashboard](docs/screenshots/5_mentor_dashboard.png) | ![Mentee dashboard](docs/screenshots/6_mentee_dashboard.png) |
+
 ## 📖 Overview
 
 Many students know the material but struggle to communicate it in interviews, presentations and professional settings. CommEdge pairs them with mentors who guide them through structured coursework, run one-on-one sessions, and give feedback on fluency and confidence after each session.
