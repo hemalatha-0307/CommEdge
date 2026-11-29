@@ -7,7 +7,7 @@ const Hero = () => {
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
                 <div className="max-w-4xl mx-auto animate-fade-in">
                     <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-slate-600 font-medium text-xs mb-8 uppercase tracking-widest">
-                        Rajalakshmi Engineering College
+                        Mentor-led communication training
                     </div>
                     <h1 className="text-5xl lg:text-7xl font-bold tracking-tight text-slate-900 leading-[1.1] mb-8">
                         Elevate Student <span className="text-sky-600">Communication Skills</span>

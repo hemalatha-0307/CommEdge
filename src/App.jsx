@@ -14,6 +14,7 @@ import MentorDashboard from './components/dashboard/MentorDashboard';
 import MenteeDashboard from './components/dashboard/MenteeDashboard';
 
 function App() {
+  const [view, setView] = useState('home');
   const [user, setUser] = useState(null);
 
   const handleLogin = (userData) => {
@@ -34,7 +35,7 @@ function App() {
     };
 
     return (
-      <DashboardLayout role={user?.role} onSignOut={handleSignOut}>
+      <DashboardLayout role={user?.role} user={user} onSignOut={handleSignOut}>
         {dashboardContent[user?.role]}
       </DashboardLayout>
     );

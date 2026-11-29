@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import {
     Users,
     Calendar,
@@ -8,20 +8,20 @@ import {
     ExternalLink
 } from 'lucide-react';
 
-const MentorDashboard = () => {
+const MentorDashboard = ({ user }) => {
     const [mentees, setMentees] = useState([]);
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
         const fetchMentorData = async () => {
             try {
-                const response = await fetch('http://localhost:5000/api/mentor/mentees');
+                const response = await fetch(`http://localhost:5000/api/mentor/mentees?mentor_id=${user?.id}`);
                 const data = await response.json();
                 // Map API data to original UI format
                 setMentees(data.map(m => ({
                     name: m.name,
                     progress: m.progress,
-                    batch: 'CSE-2027', // Hardcoded batch for now
+                    batch: m.email,
                     session: 'Tomorrow, 10 AM' // Hardcoded session for now
                 })));
             } catch (err) {
@@ -32,7 +32,7 @@ const MentorDashboard = () => {
         };
 
         fetchMentorData();
-    }, []);
+    }, [user]);
 
     if (loading) {
         return (

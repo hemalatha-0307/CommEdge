@@ -9,7 +9,7 @@ const Footer = () => {
                         <div className="w-8 h-8 bg-[#0089d1] rounded-lg flex items-center justify-center">
                             <span className="text-white font-bold text-sm">M</span>
                         </div>
-                        <span className="text-xl font-bold text-slate-900">MentorHub</span>
+                        <span className="text-xl font-bold text-slate-900">CommEdge</span>
                     </div>
 
                     <div className="flex flex-wrap justify-center gap-8 text-sm font-bold text-slate-400">
@@ -20,7 +20,7 @@ const Footer = () => {
                     </div>
 
                     <div className="text-xs text-slate-400 font-medium">
-                        © 2026 MentorHub. For Rajalakshmi Engineering College.
+                        © 2026 CommEdge.
                     </div>
                 </div>
             </div>

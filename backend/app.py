@@ -1,6 +1,7 @@
 from flask import Flask, jsonify, request
 from flask_cors import CORS
 from flasgger import Swagger
+from werkzeug.security import check_password_hash
 from database import db, init_db
 import models
 
@@ -48,9 +49,8 @@ def login():
     data = request.json
     email = data.get('email')
     password = data.get('password')
-    # Simple mock check for now
     user = models.User.query.filter_by(email=email).first()
-    if user:
+    if user and user.password_hash and check_password_hash(user.password_hash, password or ''):
         return jsonify({
             "status": "success",
             "user": {
@@ -79,6 +79,54 @@ def get_admin_stats():
         { "label": 'Course Progress', "value": '76%', "icon": 'TrendingUp', "color": 'bg-pastel-orange/50 text-orange-600' },
         { "label": 'Pending Assignments', "value": '12', "icon": 'Clock', "color": 'bg-yellow-50 text-yellow-600' },
     ])
+
+@app.route('/api/admin/mentors', methods=['GET'])
+def list_mentors():
+    """
+    List mentors with their current mentee count
+    ---
+    responses:
+      200:
+        description: List of mentors
+    """
+    mentors = models.User.query.filter_by(role='mentor').all()
+    return jsonify([
+        {
+            "id": m.id,
+            "name": m.name,
+            "email": m.email,
+            "mentees": models.MentorMentee.query.filter_by(mentor_id=m.id).count()
+        } for m in mentors
+    ])
+
+@app.route('/api/mentor/mentees', methods=['GET'])
+def list_my_mentees():
+    """
+    List the mentees assigned to a mentor, with progress from session feedback
+    ---
+    parameters:
+      - name: mentor_id
+        in: query
+        type: integer
+        required: true
+    responses:
+      200:
+        description: List of assigned mentees
+    """
+    mentor_id = request.args.get('mentor_id', type=int)
+    links = models.MentorMentee.query.filter_by(mentor_id=mentor_id).all()
+    result = []
+    for link in links:
+        mentee = db.session.get(models.User, link.mentee_id)
+        scores = [
+            (f.fluency + f.confidence) / 2
+            for s in models.Session.query.filter_by(mentor_id=mentor_id, mentee_id=link.mentee_id).all()
+            for f in models.Feedback.query.filter_by(session_id=s.id).all()
+            if f.fluency is not None and f.confidence is not None
+        ]
+        progress = round(sum(scores) / len(scores) * 10) if scores else 0
+        result.append({"id": mentee.id, "name": mentee.name, "email": mentee.email, "progress": progress})
+    return jsonify(result)
 
 @app.route('/api/admin/courses', methods=['GET', 'POST'])
 def handle_courses():
@@ -144,7 +192,7 @@ def handle_sessions():
 
     sessions = models.Session.query.all()
     return jsonify([
-        { "mentee": "John Doe", "date": s.date_time.strftime("%Y-%m-%d"), "status": s.status } for s in sessions
+        { "mentee": db.session.get(models.User, s.mentee_id).name, "date": s.date_time.strftime("%Y-%m-%d"), "status": s.status } for s in sessions
     ])
 
 @app.route('/api/mentor/feedback', methods=['POST'])

@@ -141,7 +141,7 @@ CommEdge/
 
 | Model | Purpose | Key fields |
 |---|---|---|
-| User | Admins, mentors and mentees | name, email, role |
+| User | Admins, mentors and mentees | name, email, role, password_hash |
 | MentorMentee | Links a mentor to a mentee | mentor_id, mentee_id |
 | Coursework | Learning modules | title, description, level |
 | Task | Assignments within a course | title, deadline, status |
@@ -153,9 +153,11 @@ CommEdge/
 | Method | Endpoint | Description |
 |---|---|---|
 | GET | `/api/health` | Check that the API is running |
-| POST | `/api/login` | Log in with email and role |
+| POST | `/api/login` | Log in with email and password |
 | GET | `/api/admin/stats` | Platform statistics |
 | GET, POST | `/api/admin/courses` | List or create coursework |
+| GET | `/api/admin/mentors` | List mentors with their mentee count |
+| GET | `/api/mentor/mentees` | A mentor's assigned mentees, with progress from session feedback |
 | GET, POST | `/api/mentor/sessions` | List or schedule sessions |
 | POST | `/api/mentor/feedback` | Submit session feedback |
 | GET | `/api/mentee/tasks` | List assigned tasks |
@@ -195,21 +197,21 @@ The app runs at `http://localhost:5173`.
 
 ## 👤 Sample Accounts
 
-Running `seed.py` creates these accounts:
+Running `seed.py` creates these accounts. Passwords are stored hashed.
 
-| Role | Email |
-|---|---|
-| Admin | admin@commedge.com |
-| Mentor | sarah@commedge.com |
-| Mentee | john@student.com |
+| Role | Email | Password |
+|---|---|---|
+| Admin | admin@commedge.com | demo123 |
+| Mentor | sarah@commedge.com | demo123 |
+| Mentee | john@student.com | demo123 |
 
-It also adds three courses: Foundations of English, Business Communication, and Placement Ready: Mock Interviews.
+It also adds three courses (Foundations of English, Business Communication, and Placement Ready: Mock Interviews) and two completed sessions with feedback, so the mentor dashboard shows real progress.
 
 ## 🧭 If I rebuilt it today
 
-- Password hashing and token-based authentication
+- Token-based authentication on every API route
 - Live dashboard statistics from the database
-- Mentor list and mentee assignment endpoints
+- Saving mentee assignments from the admin console
 - Configurable API URL for deployment
 - Progress tracking across coursework
 

@@ -14,7 +14,9 @@ import {
     ChevronLeft
 } from 'lucide-react';
 
-const DashboardLayout = ({ children, role, onSignOut }) => {
+const DashboardLayout = ({ children, role, user, onSignOut }) => {
+    const displayName = user?.name || 'User';
+    const initials = displayName.split(' ').filter(Boolean).map(w => w[0]).slice(0, 2).join('').toUpperCase();
     const [isSidebarOpen, setIsSidebarOpen] = useState(true);
 
     const menuItems = {
@@ -44,7 +46,7 @@ const DashboardLayout = ({ children, role, onSignOut }) => {
 
     return (
         <div className="min-h-screen bg-[#f8fafc] flex">
-            {/* Dark Sidebar - MentorHub Style */}
+            {/* Dark Sidebar */}
             <aside
                 className={`${isSidebarOpen ? 'w-64' : 'w-20'
                     } bg-[#0f172a] text-slate-400 transition-all duration-300 fixed h-full z-40 hidden md:flex flex-col`}
@@ -54,7 +56,7 @@ const DashboardLayout = ({ children, role, onSignOut }) => {
                         <div className="w-8 h-8 bg-sky-500 rounded-lg flex items-center justify-center text-white font-bold">
                             <BookOpen size={18} />
                         </div>
-                        <span className="text-xl font-bold text-white tracking-tight">MentorHub</span>
+                        <span className="text-xl font-bold text-white tracking-tight">CommEdge</span>
                     </div>
                     {!isSidebarOpen && (
                         <div className="w-full flex justify-center">
@@ -118,10 +120,10 @@ const DashboardLayout = ({ children, role, onSignOut }) => {
 
                         <div className="flex items-center gap-3 pl-6 border-l border-slate-200">
                             <div className="w-10 h-10 rounded-full bg-sky-500 flex items-center justify-center text-white font-black text-sm">
-                                AS
+                                {initials}
                             </div>
                             <div className="hidden sm:block text-left">
-                                <p className="text-sm font-bold text-slate-900 leading-none mb-1">Aisha Sharma</p>
+                                <p className="text-sm font-bold text-slate-900 leading-none mb-1">{displayName}</p>
                                 <p className="text-xs font-semibold text-slate-400 capitalize">{role}</p>
                             </div>
                         </div>

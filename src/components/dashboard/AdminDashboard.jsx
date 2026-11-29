@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
     Users,
     BookOpen,
@@ -72,7 +72,7 @@ const AdminDashboard = () => {
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                 <div>
                     <h1 className="text-3xl font-bold text-slate-900">Admin Intelligence Console</h1>
-                    <p className="text-slate-500">Institutional control for Rajalakshmi Engineering College.</p>
+                    <p className="text-slate-500">Platform overview across mentors, mentees and coursework.</p>
                 </div>
                 <div className="flex gap-3">
                     <button
@@ -155,7 +155,7 @@ const AdminDashboard = () => {
                         <div className="absolute -top-20 -right-20 w-48 h-48 bg-emerald-500/20 rounded-full blur-[80px] group-hover:bg-emerald-500/30 transition-colors duration-500"></div>
                         <h3 className="text-2xl font-black mb-4 relative z-10 italic">System Vitality</h3>
                         <p className="text-slate-400 text-sm mb-10 relative z-10 leading-relaxed">
-                            Rajalakshmi Engineering College node is currently operating at peak efficiency.
+                            All services are running normally.
                         </p>
 
                         <div className="space-y-8 relative z-10">
@@ -244,7 +244,7 @@ const AdminDashboard = () => {
                                                     </div>
                                                     <div>
                                                         <p className="font-bold text-slate-900">{m.name}</p>
-                                                        <p className="text-xs text-slate-500">{m.expertise} expert</p>
+                                                        <p className="text-xs text-slate-500">{m.email}</p>
                                                     </div>
                                                 </div>
                                                 <span className="text-xs font-bold text-slate-400">{m.mentees}/20 SLOTS</span>
@@ -255,7 +255,7 @@ const AdminDashboard = () => {
                             ) : (
                                 <div className="text-center py-10">
                                     <p className="text-slate-500 mb-2">Refining assignments for...</p>
-                                    <h2 className="text-2xl font-black text-slate-900 italic">2nd Year CSE 'A' Batch</h2>
+                                    <h2 className="text-2xl font-black text-slate-900 italic">Selected mentee group</h2>
                                 </div>
                             )}
                         </div>

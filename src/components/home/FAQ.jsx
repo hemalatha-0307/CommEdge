@@ -7,7 +7,7 @@ const FAQ = () => {
     const faqs = [
         {
             question: "Is this platform free for all students?",
-            answer: "Yes, CommEdge is an internal platform developed for Rajalakshmi Engineering College students to improve their communication skills."
+            answer: "Yes, CommEdge is built for colleges and training teams that run structured mentoring to improve communication skills."
         },
         {
             question: "How are mentors selected?",

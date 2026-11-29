@@ -52,7 +52,7 @@ const Login = ({ onLogin }) => {
                         <div className="w-12 h-12 bg-white/20 backdrop-blur-md rounded-xl flex items-center justify-center border border-white/20">
                             <GraduationCap size={28} className="text-white" />
                         </div>
-                        <span className="text-3xl font-bold tracking-tight">MentorHub</span>
+                        <span className="text-3xl font-bold tracking-tight">CommEdge</span>
                     </div>
 
                     <div className="max-w-md">
@@ -64,7 +64,7 @@ const Login = ({ onLogin }) => {
                 </div>
 
                 <div className="relative z-10 text-sm text-sky-100/60 font-medium">
-                    © 2026 MentorHub. All rights reserved for Rajalakshmi Engineering College.
+                    © 2026 CommEdge. All rights reserved.
                 </div>
 
                 {/* Decorative background circle */}
