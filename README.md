@@ -117,7 +117,7 @@ flowchart LR
 ## 📁 Project Structure
 
 ```
-Peer-peer/
+CommEdge/
 ├── backend/
 │   ├── app.py             # Flask app and API routes
 │   ├── database.py        # Database setup
@@ -169,8 +169,8 @@ Full interactive docs are available at `http://localhost:5000/apidocs` once the 
 **1. Clone the repository**
 
 ```bash
-git clone https://github.com/hemalatha-0307/Peer-peer.git
-cd Peer-peer
+git clone https://github.com/hemalatha-0307/CommEdge.git
+cd CommEdge
 ```
 
 **2. Start the backend**
