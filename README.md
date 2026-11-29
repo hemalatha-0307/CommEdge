@@ -205,7 +205,7 @@ Running `seed.py` creates these accounts:
 
 It also adds three courses: Foundations of English, Business Communication, and Placement Ready: Mock Interviews.
 
-## 🗺️ Roadmap
+## 🧭 If I rebuilt it today
 
 - Password hashing and token-based authentication
 - Live dashboard statistics from the database
